@@ -20,5 +20,13 @@ resource "aws_instance" "app_server" {
   tags = {
     Name = "imanage-ec2"
   }
+
+  # Install + Start Nginx
+  user_data                   = <<-EOF
+    #!/bin/bash
+    dnf install -y nginx
+    systemctl enable --now nginx
+  EOF
+  user_data_replace_on_change = true
 }
 
