@@ -6,6 +6,15 @@ terraform {
     }
   }
 
-  required_version = ">= 1.2"
+  required_version = ">= 1.10"
+
+  # store state file in S3 bucket
+  backend "s3" {
+    bucket       = "imanage-tfstate"
+    key          = "imanage-sre/terraform.tfstate"
+    region       = "us-east-2"
+    encrypt      = true
+    use_lockfile = true # state locking
+  }
 }
 
